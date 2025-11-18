@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistema de Gestión Académica</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ===== Reset y Tipografía ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f5f6fa;
+  color: #2f3640;
+}
+
+/* ===== Header ===== */
+header {
+  background-color: #273c75;
+  color: #f5f6fa;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 1.6rem;
+}
+
+/* ===== Menu hamburguesa ===== */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  height: 3px;
+  width: 25px;
+  background: #f5f6fa;
+  margin-bottom: 5px;
+  border-radius: 2px;
+}
+
+/* ===== Contenedor principal ===== */
+.wrap {
+  display: flex;
+  min-height: calc(100vh - 80px);
+}
+
+/* ===== Navegación ===== */
+nav {
+  width: 250px;
+  background-color: #40739e;
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+nav h2 {
+  color: #f5f6fa;
+  margin-bottom: 15px;
+}
+
+nav ul {
+  list-style: none;
+}
+
+nav ul li {
+  margin-bottom: 12px;
+}
+
+nav ul li a {
+  color: #f5f6fa;
+  text-decoration: none;
+  padding: 10px 15px;
+  display: block;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+nav ul li a:hover {
+  background-color: #2f3640;
+}
+
+/* ===== Main ===== */
+main {
+  flex: 1;
+  padding: 30px;
+}
+
+main h2.welcome {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+main p {
+  margin-bottom: 10px;
+}
+
+main code {
+  background: #dcdde1;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .wrap {
+    flex-direction: column;
+  }
+
+  nav {
+    position: absolute;
+    left: 0;
+    top: 70px;
+    height: calc(100% - 70px);
+    transform: translateX(-100%);
+    z-index: 1000;
+  }
+
+  nav.active {
+    transform: translateX(0);
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📘 Sistema de Gestión Académica</h1>
+  <div class="menu-toggle" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav id="sidebar">
+    <h2>Módulos</h2>
+    <ul>
+      <li><a href="alumno.php">👨‍🎓 Alumnos</a></li>
+      <li><a href="docente.php">👨‍🏫 Docentes</a></li>
+      <li><a href="materia.php">📚 Materias</a></li>
+      <li><a href="docente_materia.php">🔗 Docente - Materia</a></li>
+      <li><a href="calificacion.php">💯 Calificaciones</a></li>
+      <li><a href="tabla.php">⚙️ Auxiliar</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h2 class="welcome">Bienvenido</h2>
+    <p>Selecciona un módulo del menú para empezar.</p>
+    <p class="small">Asegúrate de que <code>conexion.php</code> exista y esté correctamente configurado.</p>
+  </main>
+</div>
+
+<script>
+function toggleMenu() {
+  const sidebar = document.getElementById('sidebar');
+  sidebar.classList.toggle('active');
+}
+</script>
+
+</body>
+</html>
